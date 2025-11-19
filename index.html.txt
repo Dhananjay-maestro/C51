@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Princee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff0f8;
+      --bg2:#e8f7ff;
+      --accent:#ff2d7a;
+      --accent-2:#ff83c7;
+      --muted:#5a5a5a;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;margin:0;font-family:Poppins,Arial; 
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    }
+    .stage{
+      height:100vh; width:100vw; display:flex; 
+      align-items:center; justify-content:center; 
+      position:relative; overflow:hidden;
+    }
+
+.glow{position:absolute; border-radius:50%; filter:blur(80px); opacity:0.28;}
+.g1{width:420px;height:420px;background:radial-gradient(circle,#ffd7ef,transparent 40%);left:-80px;top:-60px}
+.g2{width:520px;height:520px;background:radial-gradient(circle,#d8f3ff,transparent 40%);right:-120px;bottom:-100px}
+
+.card{
+  width:min(920px,94%);
+  max-width:1100px;
+  height:min(680px,86vh);
+  background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.85));
+  border-radius:28px;
+  box-shadow:0 30px 80px rgba(20,20,50,0.12);
+  display:flex; gap:24px; padding:28px; align-items:center; position:relative;
+}
+
+.left{flex:1; display:flex; justify-content:center; align-items:center; transform:translateX(-12px);}
+.balloon-bunch{width:380px; height:480px; position:relative;}
+.balloon{position:absolute; transform-origin:center bottom; opacity:1; z-index:2}
+
+/* MIDDLE ROW */
+.b1{ left:22%; bottom:32%; width:140px; animation: rise 6s ease-in-out infinite, sway 4.2s ease-in-out infinite; }
+.b2{ left:42%; bottom:36%; width:160px; animation: rise 5.2s ease-in-out infinite, sway 4.6s ease-in-out infinite; }
+.b3{ left:62%; bottom:32%; width:130px; animation: rise 6.6s ease-in-out infinite, sway 4s ease-in-out infinite; }
+
+/* UPPER ROW */
+.b4{ left:22%; bottom:62%; width:120px; animation: rise 6.4s ease-in-out infinite, sway 4.8s ease-in-out infinite; }
+.b5{ left:42%; bottom:66%; width:140px; animation: rise 5.8s ease-in-out infinite, sway 5s ease-in-out infinite; }
+.b6{ left:62%; bottom:62%; width:110px; animation: rise 6.6s ease-in-out infinite, sway 4.4s ease-in-out infinite; }
+
+/* BOTTOM ROW */
+.b7{ left:22%; bottom:2%; width:120px; animation: rise 6.1s ease-in-out infinite, sway 4.5s ease-in-out infinite; }
+.b8{ left:42%; bottom:6%; width:140px; animation: rise 5.7s ease-in-out infinite, sway 4.9s ease-in-out infinite; }
+.b9{ left:62%; bottom:2%; width:110px; animation: rise 6.2s ease-in-out infinite, sway 4.3s ease-in-out infinite; }
+
+@keyframes rise{
+  0%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-20px) rotate(6deg)}
+  100%{transform:translateY(0) rotate(-6deg)}
+}
+@keyframes sway{
+  0%{transform:translateX(0) rotate(-3deg)}
+  50%{transform:translateX(8px) rotate(4deg)}
+  100%{transform:translateX(0) rotate(-3deg)}
+}
+
+.premium-balloon{
+  filter: drop-shadow(0 12px 28px rgba(40,18,60,0.14)) saturate(1.05);
+  transform: rotate(-2deg);
+  transition: transform .32s ease;
+}
+
+@media (hover:hover){
+  .premium-balloon:hover{
+    transform: translateY(-6px) rotate(0deg) scale(1.02);
+  }
+}
+
+.right{flex:1; padding:16px; display:flex; flex-direction:column;}
+.badge{
+  font-family:Merienda; color:var(--accent); 
+  background:rgba(255,45,122,0.08); padding:8px 14px; border-radius:18px;
+}
+
+h1{
+  font-family:Merienda; font-size:3.1rem; color:var(--accent-2); margin:16px 0 6px;
+}
+
+.subtitle{font-size:1.05rem; color:var(--muted); margin-bottom:18px;}
+
+.action-row{
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+}
+
+.cute-click{
+  margin-top:6px;
+  text-align:center;
+  font-size:0.9rem;
+  color:var(--accent);
+  font-weight:700;
+}
+
+.btn{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white; padding:12px 18px;
+  border-radius:24px; border:2px solid var(--accent-2);
+  font-weight:600; cursor:pointer;
+  box-shadow:0 0 14px rgba(255,130,180,0.45);
+  transition:.25s ease;
+}
+
+.btn.secondary{
+  background:transparent;
+  color:var(--accent-2);
+  border:2px solid var(--accent-2);
+}
+
+/* confetti stays inside card, fireworks use full-screen fixed canvas */
+#confettiCanvas{
+  position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none;
+  z-index:5;
+}
+
+/* fxCanvas will be full-screen fixed, above everything */
+#fxCanvas{
+  position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none;
+  z-index:9998;
+}
+
+.popup-title{ font-size:18px; font-weight:700; margin-bottom:10px; }
+.popup-img{
+  width:100%;
+  max-height:260px;   /* PERFECT FIT — NO SCROLL */
+  object-fit:contain; /* NO CROP */
+  border-radius:12px; 
+  margin-bottom:10px;
+}
+.popup-list p{
+  margin:10px 0; 
+  font-size:15px; 
+  color:var(--muted);
+}
+
+/* small sparkle visuals */
+.sparkle{
+  position:absolute; width:8px; height:8px; border-radius:50%; background:white;
+  box-shadow:0 0 18px white; opacity:0.85;
+  pointer-events:none;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="stage">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+<div class="card">
+
+  <!-- confetti canvas (existing) -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <!-- fireworks canvas moved to full-screen fixed -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <div class="left">
+    <div class="balloon-bunch">
+
+      <img class="balloon b1 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b2 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b3 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+
+      <img class="balloon b4 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b5 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b6 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+
+      <img class="balloon b7 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b8 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b9 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+
+    </div>
+  </div>
+
+  <div class="right">
+
+    <div class="badge">For Princess</div>
+
+    <h1>Happy Birthday <span style="color:var(--accent)">Princee</span> 🎀</h1>
+
+    <div class="subtitle">May your day sparkle with smiles, hugs and sweet surprises ✨</div>
+
+    <div class="action-row">
+
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <button class="btn secondary" id="confettiBtn">Celebrate🎀</button>
+        <div class="cute-click">Click ↑</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <button class="btn secondary" id="msgBtn">Memory🎀</button>
+        <div class="cute-click">Click ↑</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </div>
+
+<footer style="position:fixed; bottom:10px; width:100%; text-align:center; color:var(--muted); font-size:0.9rem;">
+  from Dhananjay to Chhipakalee
+</footer>
+
+<script>
+(function(){
+  /* ---------------- existing confetti code (unchanged logic) ---------------- */
+  const cCanvas = document.getElementById('confettiCanvas');
+  const cctx = cCanvas.getContext('2d');
+  let W=0,H=0,confetti=[],cAnimId=null;
+
+  function resizeConfettiCanvas(){
+    const rect = cCanvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    cCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    cCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    cCanvas.style.width = rect.width + 'px';
+    cCanvas.style.height = rect.height + 'px';
+    cctx.setTransform(dpr,0,0,dpr,0,0);
+    W = rect.width; H = rect.height;
+  }
+
+  function rand(min,max){ return Math.random()*(max-min)+min }
+
+  function spawnConfetti(count = 280){
+    const colors=['#ff2d7a','#fff176','#8bc34a','#00bcd4','#ff8bcf'];
+    const limit = Math.min(count, window.innerWidth < 480 ? 120 : count);
+    for(let i=0;i<limit;i++){
+      confetti.push({
+        x: rand(0, W),
+        y: rand(-H, 0),
+        s: rand(6,12),
+        vx: rand(-1.5,1.5),
+        vy: rand(2,6),
+        c: colors[Math.floor(rand(0,colors.length))]
+      });
+    }
+    if(!cAnimId) confettiAnimate();
+  }
+
+  function drawConfetti(){
+    cctx.clearRect(0,0,W,H);
+    for(const p of confetti){
+      p.x += p.vx; p.y += p.vy;
+      cctx.fillStyle = p.c;
+      cctx.fillRect(p.x, p.y, p.s, p.s*0.6);
+    }
+    confetti = confetti.filter(p => p.y < H + 40);
+    if(confetti.length === 0){
+      cancelAnimationFrame(cAnimId);
+      cAnimId = null;
+      cctx.clearRect(0,0,W,H);
+    }
+  }
+
+  function confettiAnimate(){
+    cAnimId = requestAnimationFrame(confettiAnimate);
+    drawConfetti();
+  }
+
+  /* ---------------- fireworks layer (full-screen fixed canvas) + audio ---------------- */
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fx = fxCanvas.getContext('2d');
+  let FxW=0, FxH=0, fxAnimId=null;
+  const particles = [];
+
+  // WebAudio setup (one AudioContext reused)
+  let audioCtx = null;
+  function ensureAudio(){
+    if(!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+  }
+
+  function playBoom(volume = 0.9, freq = 110){
+    // low boom + short noise crackle
+    ensureAudio();
+    const ctx = audioCtx;
+    const now = ctx.currentTime;
+    // low sine
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0, now);
+    g.gain.linearRampToValueAtTime(volume, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(now);
+    o.stop(now + 1.2);
+    // noise for crackle
+    const bufferSize = ctx.sampleRate * 0.4;
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for(let i=0;i<bufferSize;i++) data[i] = (Math.random()*2-1) * Math.exp(-i/bufferSize*3);
+    const nb = ctx.createBufferSource();
+    nb.buffer = noiseBuffer;
+    const nf = ctx.createBiquadFilter();
+    nf.type = "highpass";
+    nf.frequency.value = 800;
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(volume*0.6, now);
+    ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+    nb.connect(nf); nf.connect(ng); ng.connect(ctx.destination);
+    nb.start(now);
+    nb.stop(now + 0.6);
+  }
+
+  function sparkleSound(){
+    ensureAudio();
+    const ctx = audioCtx;
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator(); o.type = 'triangle';
+    const g = ctx.createGain();
+    o.frequency.setValueAtTime(1200, now);
+    o.frequency.exponentialRampToValueAtTime(2200, now + 0.12);
+    g.gain.setValueAtTime(0.06, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now); o.stop(now + 0.18);
+  }
+
+  function resizeFxCanvas(){
+    const dpr = window.devicePixelRatio || 1;
+    FxW = Math.max(1, Math.floor(window.innerWidth));
+    FxH = Math.max(1, Math.floor(window.innerHeight));
+    fxCanvas.width = Math.max(1, Math.floor(FxW * dpr));
+    fxCanvas.height = Math.max(1, Math.floor(FxH * dpr));
+    fxCanvas.style.width = FxW + 'px';
+    fxCanvas.style.height = FxH + 'px';
+    fx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  // create rocket -> burst -> fountains (particles store)
+  function createRocket(x){
+    const vx = rand(-0.6,0.6);
+    const vy = rand(-6.5,-8.5);
+    particles.push({
+      type:'rocket', x: x, y: FxH + 20, vx, vy, life:0,
+      peakY: rand(FxH*0.18, FxH*0.42),
+      color: pickColor()
+    });
+    startFxAnim();
+  }
+
+  function pickColor(){
+    const colors = ['#ff2d7a','#ffd54f','#9fff7a','#4dd0e1','#ff8bcf','#ffd27a','#a18bff','#ffffff','#ffd1e8'];
+    return colors[Math.floor(rand(0, colors.length))];
+  }
+
+  // bursts create radial streak particles (longer lines)
+  function createBurst(x,y,color){
+    const spikeCount = Math.floor(rand(18,40)); // more spikes -> fuller bloom
+    const maxLen = rand(42,110); // radial length like image
+    for(let i=0;i<spikeCount;i++){
+      const angle = (i / spikeCount) * Math.PI*2 + rand(-0.06,0.06);
+      const speed = rand(maxLen*0.02, maxLen*0.12);
+      particles.push({
+        type:'streak',
+        x,y,
+        vx: Math.cos(angle)*speed,
+        vy: Math.sin(angle)*speed,
+        life: Math.floor(rand(40,100)),
+        age:0,
+        color,
+        alpha:1,
+        len: rand(maxLen*0.6, maxLen),
+        width: rand(1.2,3.6)
+      });
+    }
+    // small spark fragments too
+    for(let i=0;i<30;i++){
+      const a = rand(0, Math.PI*2);
+      const s = rand(0.8,4.2);
+      particles.push({
+        type:'spark',
+        x,y,
+        vx: Math.cos(a)*s,
+        vy: Math.sin(a)*s,
+        life: rand(40,90),
+        age:0,
+        color,
+        alpha:1,
+        gravity:0.06,
+        fade: 0.02 + Math.random()*0.02
+      });
+    }
+    // play boom sound roughly at burst time
+    playBoom(0.8, 90 + Math.random()*40);
+    // small sparkle sounds
+    setTimeout(sparkleSound, 40 + Math.random()*120);
+    startFxAnim();
+  }
+
+  function createFountain(x){
+    const color = pickColor();
+    const count = 18;
+    for(let i=0;i<count;i++){
+      const angle = Math.PI/2 + rand(-0.65,0.65);
+      const speed = rand(2.4,5.2);
+      particles.push({
+        type:'spark',
+        x: x,
+        y: FxH - 12,
+        vx: Math.cos(angle)*speed + rand(-0.6,0.6),
+        vy: Math.sin(angle)*speed * -1 - rand(0,1),
+        life: rand(40,90),
+        age:0,
+        color,
+        alpha:1,
+        gravity:0.12,
+        fade: 0.02 + Math.random()*0.02
+      });
+    }
+    sparkleSound();
+    startFxAnim();
+  }
+
+  function startFxAnim(){
+    if(!fxAnimId) fxAnimate();
+  }
+
+  function fxAnimate(){
+    fxAnimId = requestAnimationFrame(fxAnimate);
+    fx.clearRect(0,0,FxW,FxH);
+
+    // subtle dark vignette to make fireworks pop (transparent)
+    // fx.fillStyle='rgba(0,0,0,0.02)'; fx.fillRect(0,0,FxW,FxH);
+
+    for(let i = particles.length-1; i >=0; i--){
+      const p = particles[i];
+      if(p.type === 'rocket'){
+        p.x += p.vx; p.y += p.vy;
+        p.vy += 0.08;
+        p.life++;
+        // rocket draw
+        fx.beginPath();
+        const rg = fx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 18);
+        rg.addColorStop(0, 'rgba(255,255,255,0.95)');
+        rg.addColorStop(0.12, p.color);
+        rg.addColorStop(0.9, 'rgba(255,255,255,0)');
+        fx.fillStyle = rg;
+        fx.fillRect(p.x-7, p.y-7, 14, 14);
+        if(p.y <= p.peakY || p.life > 160){
+          createBurst(p.x, p.y, p.color);
+          createFountain(p.x);
+          particles.splice(i,1);
+        }
+      } else if(p.type === 'streak'){
+        // draw radial streak line from current pos backwards along velocity
+        p.age++;
+        const progress = p.age / p.life;
+        const alpha = Math.max(0, 1 - progress);
+        fx.globalAlpha = alpha * p.alpha;
+        fx.strokeStyle = p.color;
+        fx.lineWidth = p.width;
+        fx.beginPath();
+        // current end point
+        const ex = p.x + p.vx * (p.len * 0.02);
+        const ey = p.y + p.vy * (p.len * 0.02);
+        // draw a line segment that fades
+        fx.moveTo(p.x, p.y);
+        fx.lineTo(ex, ey);
+        fx.stroke();
+        fx.globalAlpha = 1;
+        // slow particle movement a bit (drift)
+        p.x += p.vx * 0.14;
+        p.y += p.vy * 0.14;
+        p.vy += 0.02; // slight gravity
+        if(p.age > p.life){
+          particles.splice(i,1);
+        }
+      } else if(p.type === 'spark'){
+        p.x += p.vx; p.y += p.vy;
+        p.vy += p.gravity || 0.04;
+        p.age++;
+        p.alpha -= p.fade || 0.01;
+        fx.globalAlpha = Math.max(0, p.alpha);
+        fx.fillStyle = p.color;
+        fx.fillRect(p.x, p.y, 1.8, 1.8);
+        fx.globalAlpha = 1;
+        if(p.age > p.life || p.alpha <= 0 || p.y > FxH + 60){
+          particles.splice(i,1);
+        }
+      }
+    }
+
+    if(particles.length === 0){
+      cancelAnimationFrame(fxAnimId);
+      fxAnimId = null;
+      fx.clearRect(0,0,FxW,FxH);
+    }
+  }
+
+  /* ---------------- sparkles layer (unchanged pattern) ---------------- */
+  const sparklesEl = (function createSparkleHolder(){
+    let el = document.getElementById('sparkles');
+    if(!el){
+      el = document.createElement('div'); el.id='sparkles';
+      el.style.position='absolute'; el.style.left=0; el.style.top=0; el.style.right=0; el.style.bottom=0;
+      el.style.pointerEvents='none'; el.style.zIndex=4;
+      document.body.appendChild(el);
+    }
+    return el;
+  })();
+
+  function createSparkles(n){
+    for(let i=0;i<n;i++){
+      const s = document.createElement('div'); s.className = 'sparkle';
+      s.style.position='absolute';
+      s.style.left = (10 + Math.random()*80) + '%';
+      s.style.top = (10 + Math.random()*80) + '%';
+      s.style.width = (6 + Math.random()*8) + 'px';
+      s.style.height = s.style.width;
+      s.style.borderRadius = '50%';
+      s.style.background = 'white';
+      s.style.boxShadow = '0 0 18px white';
+      s.style.opacity = '0';
+      s.style.transform = 'scale(0.6)';
+      s.style.transition = 'all 0.4s ease';
+      sparklesEl.appendChild(s);
+      requestAnimationFrame(()=>{ s.style.opacity='1'; s.style.transform='scale(1)'; });
+      const ttl = 700 + Math.random()*900;
+      setTimeout(()=>{ s.style.opacity='0'; s.style.transform='scale(0.4)'; setTimeout(()=>s.remove(),420); }, ttl);
+    }
+  }
+
+  /* MEMORY popup (unchanged) */
+  function showMemoryPopup(){
+    if(document.getElementById('memoryPopupOverlay')) return;
+
+    const overlay=document.createElement('div');
+    overlay.id='memoryPopupOverlay';
+    overlay.style.position='fixed';
+    overlay.style.left=0; overlay.style.top=0; overlay.style.right=0; overlay.style.bottom=0;
+    overlay.style.background='rgba(0,0,0,0.45)';
+    overlay.style.display='flex';
+    overlay.style.alignItems='center';
+    overlay.style.justifyContent='center';
+    overlay.style.zIndex=9999;
+
+    const box=document.createElement('div');
+    box.style.width='min(500px,90%)';
+    box.style.background='linear-gradient(180deg,#fff,#fffaf7)';
+    box.style.borderRadius='20px';
+    box.style.padding='20px 22px';
+    box.style.boxShadow='0 20px 60px rgba(0,0,0,0.2)';
+    box.style.textAlign='left';
+
+    const title=document.createElement('div');
+    title.className='popup-title';
+    title.textContent='Happy Birthday My Dear Princess 🎀🎂🎂🎀';
+
+    const img=document.createElement('img');
+    img.className='popup-img';
+    img.src='https://i.ibb.co/ZRybyWQ5/IMG-20251120-000301.jpg';
+
+    const note=document.createElement('p');
+    note.textContent='Chhipakalee 😃 Just kidding 😃';
+
+    const close=document.createElement('button');
+    close.textContent='Close';
+    close.style.marginTop='12px';
+    close.style.padding='10px 14px';
+    close.style.borderRadius='12px';
+    close.style.border='0';
+    close.style.background='linear-gradient(90deg,#ff2d7a,#ff83c7)';
+    close.style.color='white';
+    close.style.fontWeight='700';
+    close.style.cursor='pointer';
+    close.onclick=()=>overlay.remove();
+
+    box.appendChild(title);
+    box.appendChild(img);
+    box.appendChild(note);
+    box.appendChild(close);
+    overlay.appendChild(box);
+
+    overlay.addEventListener('click',e=>{ if(e.target===overlay) overlay.remove(); });
+
+    document.body.appendChild(overlay);
+  }
+
+  /* ---------------- Attach handlers & resize both can<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Princee</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merienda:wght@700&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#fff0f8;
+      --bg2:#e8f7ff;
+      --accent:#ff2d7a;
+      --accent-2:#ff83c7;
+      --muted:#5a5a5a;
+    }
+    *{box-sizing:border-box}
+    html,body{
+      height:100%;margin:0;font-family:Poppins,Arial; 
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+    }
+    .stage{
+      height:100vh; width:100vw; display:flex; 
+      align-items:center; justify-content:center; 
+      position:relative; overflow:hidden;
+    }
+
+.glow{position:absolute; border-radius:50%; filter:blur(80px); opacity:0.28;}
+.g1{width:420px;height:420px;background:radial-gradient(circle,#ffd7ef,transparent 40%);left:-80px;top:-60px}
+.g2{width:520px;height:520px;background:radial-gradient(circle,#d8f3ff,transparent 40%);right:-120px;bottom:-100px}
+
+.card{
+  width:min(920px,94%);
+  max-width:1100px;
+  height:min(680px,86vh);
+  background:linear-gradient(180deg,rgba(255,255,255,0.92),rgba(255,255,255,0.85));
+  border-radius:28px;
+  box-shadow:0 30px 80px rgba(20,20,50,0.12);
+  display:flex; gap:24px; padding:28px; align-items:center; position:relative;
+}
+
+.left{flex:1; display:flex; justify-content:center; align-items:center; transform:translateX(-12px);}
+.balloon-bunch{width:380px; height:480px; position:relative;}
+.balloon{position:absolute; transform-origin:center bottom; opacity:1; z-index:2}
+
+/* MIDDLE ROW */
+.b1{ left:22%; bottom:32%; width:140px; animation: rise 6s ease-in-out infinite, sway 4.2s ease-in-out infinite; }
+.b2{ left:42%; bottom:36%; width:160px; animation: rise 5.2s ease-in-out infinite, sway 4.6s ease-in-out infinite; }
+.b3{ left:62%; bottom:32%; width:130px; animation: rise 6.6s ease-in-out infinite, sway 4s ease-in-out infinite; }
+
+/* UPPER ROW */
+.b4{ left:22%; bottom:62%; width:120px; animation: rise 6.4s ease-in-out infinite, sway 4.8s ease-in-out infinite; }
+.b5{ left:42%; bottom:66%; width:140px; animation: rise 5.8s ease-in-out infinite, sway 5s ease-in-out infinite; }
+.b6{ left:62%; bottom:62%; width:110px; animation: rise 6.6s ease-in-out infinite, sway 4.4s ease-in-out infinite; }
+
+/* BOTTOM ROW */
+.b7{ left:22%; bottom:2%; width:120px; animation: rise 6.1s ease-in-out infinite, sway 4.5s ease-in-out infinite; }
+.b8{ left:42%; bottom:6%; width:140px; animation: rise 5.7s ease-in-out infinite, sway 4.9s ease-in-out infinite; }
+.b9{ left:62%; bottom:2%; width:110px; animation: rise 6.2s ease-in-out infinite, sway 4.3s ease-in-out infinite; }
+
+@keyframes rise{
+  0%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-20px) rotate(6deg)}
+  100%{transform:translateY(0) rotate(-6deg)}
+}
+@keyframes sway{
+  0%{transform:translateX(0) rotate(-3deg)}
+  50%{transform:translateX(8px) rotate(4deg)}
+  100%{transform:translateX(0) rotate(-3deg)}
+}
+
+.premium-balloon{
+  filter: drop-shadow(0 12px 28px rgba(40,18,60,0.14)) saturate(1.05);
+  transform: rotate(-2deg);
+  transition: transform .32s ease;
+}
+
+@media (hover:hover){
+  .premium-balloon:hover{
+    transform: translateY(-6px) rotate(0deg) scale(1.02);
+  }
+}
+
+.right{flex:1; padding:16px; display:flex; flex-direction:column;}
+.badge{
+  font-family:Merienda; color:var(--accent); 
+  background:rgba(255,45,122,0.08); padding:8px 14px; border-radius:18px;
+}
+
+h1{
+  font-family:Merienda; font-size:3.1rem; color:var(--accent-2); margin:16px 0 6px;
+}
+
+.subtitle{font-size:1.05rem; color:var(--muted); margin-bottom:18px;}
+
+.action-row{
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+}
+
+.cute-click{
+  margin-top:6px;
+  text-align:center;
+  font-size:0.9rem;
+  color:var(--accent);
+  font-weight:700;
+}
+
+.btn{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white; padding:12px 18px;
+  border-radius:24px; border:2px solid var(--accent-2);
+  font-weight:600; cursor:pointer;
+  box-shadow:0 0 14px rgba(255,130,180,0.45);
+  transition:.25s ease;
+}
+
+.btn.secondary{
+  background:transparent;
+  color:var(--accent-2);
+  border:2px solid var(--accent-2);
+}
+
+/* confetti stays inside card, fireworks use full-screen fixed canvas */
+#confettiCanvas{
+  position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none;
+  z-index:5;
+}
+
+/* fxCanvas will be full-screen fixed, above everything */
+#fxCanvas{
+  position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none;
+  z-index:9998;
+}
+
+.popup-title{ font-size:18px; font-weight:700; margin-bottom:10px; }
+.popup-img{
+  width:100%;
+  max-height:260px;   /* PERFECT FIT — NO SCROLL */
+  object-fit:contain; /* NO CROP */
+  border-radius:12px; 
+  margin-bottom:10px;
+}
+.popup-list p{
+  margin:10px 0; 
+  font-size:15px; 
+  color:var(--muted);
+}
+
+/* small sparkle visuals */
+.sparkle{
+  position:absolute; width:8px; height:8px; border-radius:50%; background:white;
+  box-shadow:0 0 18px white; opacity:0.85;
+  pointer-events:none;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="stage">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+<div class="card">
+
+  <!-- confetti canvas (existing) -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+  <!-- fireworks canvas moved to full-screen fixed -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <div class="left">
+    <div class="balloon-bunch">
+
+      <img class="balloon b1 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b2 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b3 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+
+      <img class="balloon b4 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b5 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b6 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+
+      <img class="balloon b7 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b8 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+      <img class="balloon b9 premium-balloon" src="https://i.ibb.co/Sw47j7k4/pngtree-pink-ballons-png-image-15802315.png" alt="">
+
+    </div>
+  </div>
+
+  <div class="right">
+
+    <div class="badge">For Princess</div>
+
+    <h1>Happy Birthday <span style="color:var(--accent)">Princee</span> 🎀</h1>
+
+    <div class="subtitle">May your day sparkle with smiles, hugs and sweet surprises ✨</div>
+
+    <div class="action-row">
+
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <button class="btn secondary" id="confettiBtn">Celebrate🎀</button>
+        <div class="cute-click">Click ↑</div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center;">
+        <button class="btn secondary" id="msgBtn">Memory🎀</button>
+        <div class="cute-click">Click ↑</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </div>
+
+<footer style="position:fixed; bottom:10px; width:100%; text-align:center; color:var(--muted); font-size:0.9rem;">
+  from Dhananjay to Chhipakalee
+</footer>
+
+<script>
+(function(){
+  /* ---------------- existing confetti code (unchanged logic) ---------------- */
+  const cCanvas = document.getElementById('confettiCanvas');
+  const cctx = cCanvas.getContext('2d');
+  let W=0,H=0,confetti=[],cAnimId=null;
+
+  function resizeConfettiCanvas(){
+    const rect = cCanvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    cCanvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    cCanvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    cCanvas.style.width = rect.width + 'px';
+    cCanvas.style.height = rect.height + 'px';
+    cctx.setTransform(dpr,0,0,dpr,0,0);
+    W = rect.width; H = rect.height;
+  }
+
+  function rand(min,max){ return Math.random()*(max-min)+min }
+
+  function spawnConfetti(count = 280){
+    const colors=['#ff2d7a','#fff176','#8bc34a','#00bcd4','#ff8bcf'];
+    const limit = Math.min(count, window.innerWidth < 480 ? 120 : count);
+    for(let i=0;i<limit;i++){
+      confetti.push({
+        x: rand(0, W),
+        y: rand(-H, 0),
+        s: rand(6,12),
+        vx: rand(-1.5,1.5),
+        vy: rand(2,6),
+        c: colors[Math.floor(rand(0,colors.length))]
+      });
+    }
+    if(!cAnimId) confettiAnimate();
+  }
+
+  function drawConfetti(){
+    cctx.clearRect(0,0,W,H);
+    for(const p of confetti){
+      p.x += p.vx; p.y += p.vy;
+      cctx.fillStyle = p.c;
+      cctx.fillRect(p.x, p.y, p.s, p.s*0.6);
+    }
+    confetti = confetti.filter(p => p.y < H + 40);
+    if(confetti.length === 0){
+      cancelAnimationFrame(cAnimId);
+      cAnimId = null;
+      cctx.clearRect(0,0,W,H);
+    }
+  }
+
+  function confettiAnimate(){
+    cAnimId = requestAnimationFrame(confettiAnimate);
+    drawConfetti();
+  }
+
+  /* ---------------- fireworks layer (full-screen fixed canvas) + audio ---------------- */
+  const fxCanvas = document.getElementById('fxCanvas');
+  const fx = fxCanvas.getContext('2d');
+  let FxW=0, FxH=0, fxAnimId=null;
+  const particles = [];
+
+  // WebAudio setup (one AudioContext reused)
+  let audioCtx = null;
+  function ensureAudio(){
+    if(!audioCtx){
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+  }
+
+  function playBoom(volume = 0.9, freq = 110){
+    // low boom + short noise crackle
+    ensureAudio();
+    const ctx = audioCtx;
+    const now = ctx.currentTime;
+    // low sine
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(freq, now);
+    g.gain.setValueAtTime(0, now);
+    g.gain.linearRampToValueAtTime(volume, now + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(now);
+    o.stop(now + 1.2);
+    // noise for crackle
+    const bufferSize = ctx.sampleRate * 0.4;
+    const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = noiseBuffer.getChannelData(0);
+    for(let i=0;i<bufferSize;i++) data[i] = (Math.random()*2-1) * Math.exp(-i/bufferSize*3);
+    const nb = ctx.createBufferSource();
+    nb.buffer = noiseBuffer;
+    const nf = ctx.createBiquadFilter();
+    nf.type = "highpass";
+    nf.frequency.value = 800;
+    const ng = ctx.createGain();
+    ng.gain.setValueAtTime(volume*0.6, now);
+    ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+    nb.connect(nf); nf.connect(ng); ng.connect(ctx.destination);
+    nb.start(now);
+    nb.stop(now + 0.6);
+  }
+
+  function sparkleSound(){
+    ensureAudio();
+    const ctx = audioCtx;
+    const now = ctx.currentTime;
+    const o = ctx.createOscillator(); o.type = 'triangle';
+    const g = ctx.createGain();
+    o.frequency.setValueAtTime(1200, now);
+    o.frequency.exponentialRampToValueAtTime(2200, now + 0.12);
+    g.gain.setValueAtTime(0.06, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.16);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(now); o.stop(now + 0.18);
+  }
+
+  function resizeFxCanvas(){
+    const dpr = window.devicePixelRatio || 1;
+    FxW = Math.max(1, Math.floor(window.innerWidth));
+    FxH = Math.max(1, Math.floor(window.innerHeight));
+    fxCanvas.width = Math.max(1, Math.floor(FxW * dpr));
+    fxCanvas.height = Math.max(1, Math.floor(FxH * dpr));
+    fxCanvas.style.width = FxW + 'px';
+    fxCanvas.style.height = FxH + 'px';
+    fx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  // create rocket -> burst -> fountains (particles store)
+  function createRocket(x){
+    const vx = rand(-0.6,0.6);
+    const vy = rand(-6.5,-8.5);
+    particles.push({
+      type:'rocket', x: x, y: FxH + 20, vx, vy, life:0,
+      peakY: rand(FxH*0.18, FxH*0.42),
+      color: pickColor()
+    });
+    startFxAnim();
+  }
+
+  function pickColor(){
+    const colors = ['#ff2d7a','#ffd54f','#9fff7a','#4dd0e1','#ff8bcf','#ffd27a','#a18bff','#ffffff','#ffd1e8'];
+    return colors[Math.floor(rand(0, colors.length))];
+  }
+
+  // bursts create radial streak particles (longer lines)
+  function createBurst(x,y,color){
+    const spikeCount = Math.floor(rand(18,40)); // more spikes -> fuller bloom
+    const maxLen = rand(42,110); // radial length like image
+    for(let i=0;i<spikeCount;i++){
+      const angle = (i / spikeCount) * Math.PI*2 + rand(-0.06,0.06);
+      const speed = rand(maxLen*0.02, maxLen*0.12);
+      particles.push({
+        type:'streak',
+        x,y,
+        vx: Math.cos(angle)*speed,
+        vy: Math.sin(angle)*speed,
+        life: Math.floor(rand(40,100)),
+        age:0,
+        color,
+        alpha:1,
+        len: rand(maxLen*0.6, maxLen),
+        width: rand(1.2,3.6)
+      });
+    }
+    // small spark fragments too
+    for(let i=0;i<30;i++){
+      const a = rand(0, Math.PI*2);
+      const s = rand(0.8,4.2);
+      particles.push({
+        type:'spark',
+        x,y,
+        vx: Math.cos(a)*s,
+        vy: Math.sin(a)*s,
+        life: rand(40,90),
+        age:0,
+        color,
+        alpha:1,
+        gravity:0.06,
+        fade: 0.02 + Math.random()*0.02
+      });
+    }
+    // play boom sound roughly at burst time
+    playBoom(0.8, 90 + Math.random()*40);
+    // small sparkle sounds
+    setTimeout(sparkleSound, 40 + Math.random()*120);
+    startFxAnim();
+  }
+
+  function createFountain(x){
+    const color = pickColor();
+    const count = 18;
+    for(let i=0;i<count;i++){
+      const angle = Math.PI/2 + rand(-0.65,0.65);
+      const speed = rand(2.4,5.2);
+      particles.push({
+        type:'spark',
+        x: x,
+        y: FxH - 12,
+        vx: Math.cos(angle)*speed + rand(-0.6,0.6),
+        vy: Math.sin(angle)*speed * -1 - rand(0,1),
+        life: rand(40,90),
+        age:0,
+        color,
+        alpha:1,
+        gravity:0.12,
+        fade: 0.02 + Math.random()*0.02
+      });
+    }
+    sparkleSound();
+    startFxAnim();
+  }
+
+  function startFxAnim(){
+    if(!fxAnimId) fxAnimate();
+  }
+
+  function fxAnimate(){
+    fxAnimId = requestAnimationFrame(fxAnimate);
+    fx.clearRect(0,0,FxW,FxH);
+
+    // subtle dark vignette to make fireworks pop (transparent)
+    // fx.fillStyle='rgba(0,0,0,0.02)'; fx.fillRect(0,0,FxW,FxH);
+
+    for(let i = particles.length-1; i >=0; i--){
+      const p = particles[i];
+      if(p.type === 'rocket'){
+        p.x += p.vx; p.y += p.vy;
+        p.vy += 0.08;
+        p.life++;
+        // rocket draw
+        fx.beginPath();
+        const rg = fx.createRadialGradient(p.x, p.y, 0, p.x, p.y, 18);
+        rg.addColorStop(0, 'rgba(255,255,255,0.95)');
+        rg.addColorStop(0.12, p.color);
+        rg.addColorStop(0.9, 'rgba(255,255,255,0)');
+        fx.fillStyle = rg;
+        fx.fillRect(p.x-7, p.y-7, 14, 14);
+        if(p.y <= p.peakY || p.life > 160){
+          createBurst(p.x, p.y, p.color);
+          createFountain(p.x);
+          particles.splice(i,1);
+        }
+      } else if(p.type === 'streak'){
+        // draw radial streak line from current pos backwards along velocity
+        p.age++;
+        const progress = p.age / p.life;
+        const alpha = Math.max(0, 1 - progress);
+        fx.globalAlpha = alpha * p.alpha;
+        fx.strokeStyle = p.color;
+        fx.lineWidth = p.width;
+        fx.beginPath();
+        // current end point
+        const ex = p.x + p.vx * (p.len * 0.02);
+        const ey = p.y + p.vy * (p.len * 0.02);
+        // draw a line segment that fades
+        fx.moveTo(p.x, p.y);
+        fx.lineTo(ex, ey);
+        fx.stroke();
+        fx.globalAlpha = 1;
+        // slow particle movement a bit (drift)
+        p.x += p.vx * 0.14;
+        p.y += p.vy * 0.14;
+        p.vy += 0.02; // slight gravity
+        if(p.age > p.life){
+          particles.splice(i,1);
+        }
+      } else if(p.type === 'spark'){
+        p.x += p.vx; p.y += p.vy;
+        p.vy += p.gravity || 0.04;
+        p.age++;
+        p.alpha -= p.fade || 0.01;
+        fx.globalAlpha = Math.max(0, p.alpha);
+        fx.fillStyle = p.color;
+        fx.fillRect(p.x, p.y, 1.8, 1.8);
+        fx.globalAlpha = 1;
+        if(p.age > p.life || p.alpha <= 0 || p.y > FxH + 60){
+          particles.splice(i,1);
+        }
+      }
+    }
+
+    if(particles.length === 0){
+      cancelAnimationFrame(fxAnimId);
+      fxAnimId = null;
+      fx.clearRect(0,0,FxW,FxH);
+    }
+  }
+
+  /* ---------------- sparkles layer (unchanged pattern) ---------------- */
+  const sparklesEl = (function createSparkleHolder(){
+    let el = document.getElementById('sparkles');
+    if(!el){
+      el = document.createElement('div'); el.id='sparkles';
+      el.style.position='absolute'; el.style.left=0; el.style.top=0; el.style.right=0; el.style.bottom=0;
+      el.style.pointerEvents='none'; el.style.zIndex=4;
+      document.body.appendChild(el);
+    }
+    return el;
+  })();
+
+  function createSparkles(n){
+    for(let i=0;i<n;i++){
+      const s = document.createElement('div'); s.className = 'sparkle';
+      s.style.position='absolute';
+      s.style.left = (10 + Math.random()*80) + '%';
+      s.style.top = (10 + Math.random()*80) + '%';
+      s.style.width = (6 + Math.random()*8) + 'px';
+      s.style.height = s.style.width;
+      s.style.borderRadius = '50%';
+      s.style.background = 'white';
+      s.style.boxShadow = '0 0 18px white';
+      s.style.opacity = '0';
+      s.style.transform = 'scale(0.6)';
+      s.style.transition = 'all 0.4s ease';
+      sparklesEl.appendChild(s);
+      requestAnimationFrame(()=>{ s.style.opacity='1'; s.style.transform='scale(1)'; });
+      const ttl = 700 + Math.random()*900;
+      setTimeout(()=>{ s.style.opacity='0'; s.style.transform='scale(0.4)'; setTimeout(()=>s.remove(),420); }, ttl);
+    }
+  }
+
+  /* MEMORY popup (unchanged) */
+  function showMemoryPopup(){
+    if(document.getElementById('memoryPopupOverlay')) return;
+
+    const overlay=document.createElement('div');
+    overlay.id='memoryPopupOverlay';
+    overlay.style.position='fixed';
+    overlay.style.left=0; overlay.style.top=0; overlay.style.right=0; overlay.style.bottom=0;
+    overlay.style.background='rgba(0,0,0,0.45)';
+    overlay.style.display='flex';
+    overlay.style.alignItems='center';
+    overlay.style.justifyContent='center';
+    overlay.style.zIndex=9999;
+
+    const box=document.createElement('div');
+    box.style.width='min(500px,90%)';
+    box.style.background='linear-gradient(180deg,#fff,#fffaf7)';
+    box.style.borderRadius='20px';
+    box.style.padding='20px 22px';
+    box.style.boxShadow='0 20px 60px rgba(0,0,0,0.2)';
+    box.style.textAlign='left';
+
+    const title=document.createElement('div');
+    title.className='popup-title';
+    title.textContent='Happy Birthday My Dear Princess 🎀🎂🎂🎀';
+
+    const img=document.createElement('img');
+    img.className='popup-img';
+    img.src='https://i.ibb.co/ZRybyWQ5/IMG-20251120-000301.jpg';
+
+    const note=document.createElement('p');
+    note.textContent='Chhipakalee 😃 Just kidding 😃';
+
+    const close=document.createElement('button');
+    close.textContent='Close';
+    close.style.marginTop='12px';
+    close.style.padding='10px 14px';
+    close.style.borderRadius='12px';
+    close.style.border='0';
+    close.style.background='linear-gradient(90deg,#ff2d7a,#ff83c7)';
+    close.style.color='white';
+    close.style.fontWeight='700';
+    close.style.cursor='pointer';
+    close.onclick=()=>overlay.remove();
+
+    box.appendChild(title);
+    box.appendChild(img);
+    box.appendChild(note);
+    box.appendChild(close);
+    overlay.appendChild(box);
+
+    overlay.addEventListener('click',e=>{ if(e.target===overlay) overlay.remove(); });
+
+    document.body.appendChild(overlay);
+  }
+
+  /* ---------------- Attach handlers & resize both canvases ---------------- */
+  function attachHandlers(){
+    const cBtn = document.getElementById('confettiBtn');
+    const mBtn = document.getElementById('msgBtn');
+    if(cBtn){
+      cBtn.onclick = ()=> {
+        // play audio on user gesture (resume context) -> ensures sound works on mobiles
+        ensureAudio();
+        if(audioCtx && audioCtx.state === 'suspended'){ audioCtx.resume(); }
+        spawnConfetti(320);
+        createSparkles(26);
+        // staggered fireworks with a little more intensity
+        setTimeout(()=> fireworksShow(), 120);
+        setTimeout(()=> fireworksShow(), 900);
+      };
+    }
+    if(mBtn){
+      mBtn.onclick = showMemoryPopup;
+    }
+  }
+
+  function fireworksShow(){
+    const xs = [FxW*0.18, FxW*0.44, FxW*0.70];
+    createRocket(xs[0]); setTimeout(()=>createRocket(xs[1]), 140);
+    setTimeout(()=>createRocket(xs[2]), 300);
+    setTimeout(()=>{ createBurst(FxW*0.35, FxH*0.30, pickColor()); }, 520);
+    setTimeout(()=>{ createBurst(FxW*0.65, FxH*0.26, pickColor()); }, 680);
+    setTimeout(()=>createFountain(FxW*0.12), 380);
+    setTimeout(()=>createFountain(FxW*0.5), 720);
+    setTimeout(()=>createFountain(FxW*0.86), 980);
+  }
+
+  function resizeAll(){
+    resizeConfettiCanvas();
+    resizeFxCanvas();
+  }
+
+  window.addEventListener('load', ()=>{
+    resizeAll();
+    attachHandlers();
+  });
+  window.addEventListener('resize', ()=> setTimeout(resizeAll,80));
+
+})();
+</script>
+
+</body>
+</html>
